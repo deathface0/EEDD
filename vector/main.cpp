@@ -2,8 +2,10 @@
 #include <fstream>
 #include <string>
 #include <sstream>
+#include "VDinamico.h"
 
 int main(int argc, const char* argv[]) {
+    VDinamico<int> v();
 
     std::ifstream is;
     std::stringstream  columnas;
@@ -14,15 +16,14 @@ int main(int argc, const char* argv[]) {
     std::string id_alpha = "";
     std::string nombre = "";
 
-
-    is.open("../pa_medicamentos.csv"); //carpeta de proyecto
+    is.open("../data/pa_medicamentos.csv"); //carpeta de proyecto
     if (is.good()) {
 
         clock_t t_ini = clock();
 
         while (getline(is, fila)) {
 
-            //¿Se ha leído una nueva fila?
+            //ï¿½Se ha leï¿½do una nueva fila?
             if (fila != "") {
 
                 columnas.str(fila);
